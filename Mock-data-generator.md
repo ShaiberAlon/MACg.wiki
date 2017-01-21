@@ -17,3 +17,20 @@ For class ids 0, 1, 2, and 3 (see table xxx for more details about the classes),
 Alternatively, this step could be skipped by supplying a gene_group_table (not implemented right now, but easy to implement).
 
 ## Generating the abundance of each group in each metagenome
+A short script (shown below) randomly generates the abundance of each group in a metagenome.
+The maximum ratio between the least abundant group and the most abundant group in a metagenome is set (in the variable `order_of_magnitudes`). Two numbers are randomly generated and the abundance of a group is a*10^b, where a is uniformly distributed between 1 a
+
+
+
+    def gen_abundance_of_groups_in_sample(group_class_table, order_of_magnitudes=5):
+        """ takes a group_class_table and generates a random abundance number for each class
+         input: group_class_table
+         output: group_abundance_table (a dictionary)
+         The sum of all abundances equals 1
+        """
+        number_of_groups = len(group_class_table)
+        group_abundance_table = dict(zip(list(group_class_table.keys()), random.sample(
+            number_of_groups * list(numpy.random.uniform(high=1, low=0, size=order_of_magnitudes) * 10**numpy.array(range(
+                0, order_of_magnitudes))), number_of_groups)))
+    
+        return group_abundance_table
